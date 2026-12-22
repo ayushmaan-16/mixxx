@@ -29,6 +29,8 @@ class SampleUtil {
     // is 16-byte aligned for SSE enhancement.
     [[nodiscard]] static CSAMPLE* alloc(SINT size);
 
+    [[nodiscard]] static CSAMPLE* allocPrefaulted(SINT size);
+
     // Frees a 16-byte aligned buffer allocated by SampleUtil::alloc()
     static void free(CSAMPLE* pBuffer);
 

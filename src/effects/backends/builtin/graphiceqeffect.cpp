@@ -83,8 +83,8 @@ GraphicEQEffectGroupState::GraphicEQEffectGroupState(
     }
     m_oldHigh = 0;
 
-    m_pBufs.append(SampleUtil::alloc(engineParameters.samplesPerBuffer()));
-    m_pBufs.append(SampleUtil::alloc(engineParameters.samplesPerBuffer()));
+    m_pBufs.append(SampleUtil::allocPrefaulted(engineParameters.samplesPerBuffer()));
+    m_pBufs.append(SampleUtil::allocPrefaulted(engineParameters.samplesPerBuffer()));
 
     // Initialize the default center frequencies
     m_centerFrequencies[0] = 81;

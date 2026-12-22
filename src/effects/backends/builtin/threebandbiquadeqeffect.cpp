@@ -71,7 +71,8 @@ EffectManifestPointer ThreeBandBiquadEQEffect::getManifest() {
 
 ThreeBandBiquadEQEffectGroupState::ThreeBandBiquadEQEffectGroupState(
         const mixxx::EngineParameters& engineParameters)
-        : m_tempBuf(engineParameters.samplesPerBuffer()),
+        : m_tempBuf(engineParameters.samplesPerBuffer(),
+                  mixxx::SampleBuffer::AllocationMode::Prefaulted),
           m_oldLowBoost(0),
           m_oldMidBoost(0),
           m_oldHighBoost(0),

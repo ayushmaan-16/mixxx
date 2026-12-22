@@ -64,7 +64,7 @@ MoogLadder4FilterGroupState::MoogLadder4FilterGroupState(
           m_resonance(0),
           m_hiFreq(kMinCorner),
           m_samplerate(engineParameters.sampleRate()) {
-    m_pBuf = SampleUtil::alloc(engineParameters.samplesPerBuffer());
+    m_pBuf = SampleUtil::allocPrefaulted(engineParameters.samplesPerBuffer());
     m_pLowFilter = new EngineFilterMoogLadder4Low(
             engineParameters.sampleRate(),
             m_loFreq * engineParameters.sampleRate(),

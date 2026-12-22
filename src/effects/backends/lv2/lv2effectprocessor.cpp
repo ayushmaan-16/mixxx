@@ -2,6 +2,7 @@
 
 #include "engine/effects/engineeffectparameter.h"
 #include "util/defs.h"
+#include "util/rtmemory.h"
 
 LV2EffectProcessor::LV2EffectProcessor(LV2EffectManifestPointer pManifest)
         : m_pManifest(pManifest),
@@ -10,14 +11,19 @@ LV2EffectProcessor::LV2EffectProcessor(LV2EffectManifestPointer pManifest)
           m_audioPortIndices(pManifest->getAudioPortIndices()),
           m_controlPortIndices(pManifest->getControlPortIndices()) {
     m_inputL = new float[kMaxEngineSamples];
+    mixxx::prefaultNewMemory(m_inputL, sizeof(*m_inputL) * kMaxEngineSamples);
     m_inputR = new float[kMaxEngineSamples];
+    mixxx::prefaultNewMemory(m_inputR, sizeof(*m_inputR) * kMaxEngineSamples);
     m_outputL = new float[kMaxEngineSamples];
+    mixxx::prefaultNewMemory(m_outputL, sizeof(*m_outputL) * kMaxEngineSamples);
     m_outputR = new float[kMaxEngineSamples];
+    mixxx::prefaultNewMemory(m_outputR, sizeof(*m_outputR) * kMaxEngineSamples);
 }
 
 void LV2EffectProcessor::loadEngineEffectParameters(
         const QMap<QString, EngineEffectParameterPointer>& parameters) {
     m_LV2parameters = new float[parameters.size()];
+    mixxx::prefaultNewMemory(m_LV2parameters, sizeof(*m_LV2parameters) * parameters.size());
 
     // EngineEffect passes the EngineEffectParameters indexed by ID string, which
     // is used directly by built-in EffectProcessorImpl subclasseses to access

@@ -34,9 +34,9 @@ PitchShiftGroupState::~PitchShiftGroupState() {
 void PitchShiftGroupState::initializeBuffer(
         const mixxx::EngineParameters& engineParameters) {
     m_retrieveBuffer[0] = mixxx::SampleBuffer(
-            engineParameters.framesPerBuffer());
+            engineParameters.framesPerBuffer(), mixxx::SampleBuffer::AllocationMode::Prefaulted);
     m_retrieveBuffer[1] = mixxx::SampleBuffer(
-            engineParameters.framesPerBuffer());
+            engineParameters.framesPerBuffer(), mixxx::SampleBuffer::AllocationMode::Prefaulted);
 }
 
 void PitchShiftGroupState::audioParametersChanged(

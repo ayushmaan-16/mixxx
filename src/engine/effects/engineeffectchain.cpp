@@ -11,8 +11,8 @@ EngineEffectChain::EngineEffectChain(const QString& group,
           m_enableState(true),
           m_mixMode(EffectChainMixMode::DrySlashWet),
           m_dMix(0),
-          m_buffer1(kMaxEngineSamples),
-          m_buffer2(kMaxEngineSamples) {
+          m_buffer1(kMaxEngineSamples, mixxx::SampleBuffer::AllocationMode::Prefaulted),
+          m_buffer2(kMaxEngineSamples, mixxx::SampleBuffer::AllocationMode::Prefaulted) {
     // Try to prevent memory allocation.
     m_effects.reserve(256);
 

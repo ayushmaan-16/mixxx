@@ -4,6 +4,7 @@
 #include <memory>
 
 #include "rigtorp/SPSCQueue.h"
+#include "util/rtmemory.h"
 
 // MessagePipe represents one side of a TwoWayMessagePipe. The direction of the
 // pipe is with respect to the owner so sender and receiver are
@@ -11,7 +12,8 @@
 template <class SenderMessageType, class ReceiverMessageType>
 class MessagePipe {
     template<typename T>
-    using not_null_shared_queue = gsl::not_null<std::shared_ptr<rigtorp::SPSCQueue<T>>>;
+    using not_null_shared_queue = gsl::not_null<
+            std::shared_ptr<rigtorp::SPSCQueue<T, mixxx::PrefaultingAllocator<T>>>>;
 
   public:
     MessagePipe(not_null_shared_queue<SenderMessageType> receiver_messages,
@@ -75,11 +77,12 @@ makeTwoWayMessagePipe(
         int sender_fifo_size,
         int receiver_fifo_size) {
     auto sender_pipe = gsl::make_not_null(
-            std::make_shared<rigtorp::SPSCQueue<ReceiverMessageType>>(
+            std::make_shared<rigtorp::SPSCQueue<ReceiverMessageType,
+                    mixxx::PrefaultingAllocator<ReceiverMessageType>>>(
                     sender_fifo_size));
     auto receiver_pipe =
-            gsl::make_not_null(std::make_shared<rigtorp::SPSCQueue<SenderMessageType>>(
-                    receiver_fifo_size));
+            gsl::make_not_null(std::make_shared<rigtorp::SPSCQueue<SenderMessageType,
+                            mixxx::PrefaultingAllocator<SenderMessageType>>>(receiver_fifo_size));
     MessagePipe<SenderMessageType, ReceiverMessageType> requestPipe(receiver_pipe, sender_pipe);
     MessagePipe<ReceiverMessageType, SenderMessageType> responsePipe(
             std::move(sender_pipe), std::move(receiver_pipe));

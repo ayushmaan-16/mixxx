@@ -35,12 +35,21 @@ namespace mixxx {
 //
 class SampleBuffer final {
   public:
+    enum class AllocationMode {
+        Uninitialized,
+        Prefaulted,
+    };
+
     constexpr SampleBuffer()
             : m_data(nullptr),
               m_size(0) {
     }
-    explicit SampleBuffer(SINT size)
-            : m_data((size > 0) ? SampleUtil::alloc(size) : nullptr),
+    explicit SampleBuffer(SINT size, AllocationMode mode = AllocationMode::Uninitialized)
+            : m_data(size > 0
+                              ? (mode == AllocationMode::Prefaulted
+                                                ? SampleUtil::allocPrefaulted(size)
+                                                : SampleUtil::alloc(size))
+                              : nullptr),
               m_size((m_data != nullptr) ? size : 0) {
     }
     SampleBuffer(SampleBuffer&) = delete;

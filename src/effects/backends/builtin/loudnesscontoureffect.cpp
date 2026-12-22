@@ -69,7 +69,7 @@ LoudnessContourEffectGroupState::LoudnessContourEffectGroupState(
           m_oldFilterGainDb(0),
           m_oldUseGain(false),
           m_oldSampleRate(engineParameters.sampleRate()) {
-    m_pBuf = SampleUtil::alloc(engineParameters.samplesPerBuffer());
+    m_pBuf = SampleUtil::allocPrefaulted(engineParameters.samplesPerBuffer());
 
     // Initialize the filters with default parameters
     m_low = std::make_unique<EngineFilterBiquad1Peaking>(

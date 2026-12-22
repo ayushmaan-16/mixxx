@@ -28,9 +28,9 @@ class LVMixEQEffectGroupState : public EffectState {
               m_oldSampleRate(engineParameters.sampleRate()),
               m_loFreq(LVMixEQEffectGroupStateConstants::kStartupLoFreq),
               m_hiFreq(LVMixEQEffectGroupStateConstants::kStartupHiFreq) {
-        m_pLowBuf = SampleUtil::alloc(engineParameters.samplesPerBuffer());
-        m_pBandBuf = SampleUtil::alloc(engineParameters.samplesPerBuffer());
-        m_pHighBuf = SampleUtil::alloc(engineParameters.samplesPerBuffer());
+        m_pLowBuf = SampleUtil::allocPrefaulted(engineParameters.samplesPerBuffer());
+        m_pBandBuf = SampleUtil::allocPrefaulted(engineParameters.samplesPerBuffer());
+        m_pHighBuf = SampleUtil::allocPrefaulted(engineParameters.samplesPerBuffer());
 
         m_low1 = new LPF(engineParameters.sampleRate(),
                 LVMixEQEffectGroupStateConstants::kStartupLoFreq);

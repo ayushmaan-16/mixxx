@@ -5,6 +5,7 @@
 
 #include "engine/engine.h"
 #include "util/math.h"
+#include "util/rtmemory.h"
 
 #ifdef __WINDOWS__
 #include <QtGlobal>
@@ -89,6 +90,15 @@ CSAMPLE* SampleUtil::alloc(SINT size) {
         // Our platform already produces aligned pointers (or is an exotic target)
         return static_cast<CSAMPLE*>(std::malloc(sizeof(CSAMPLE) * size));
     }
+}
+
+CSAMPLE* SampleUtil::allocPrefaulted(SINT size) {
+    if (size <= 0) {
+        return nullptr;
+    }
+    CSAMPLE* pBuffer = alloc(size);
+    mixxx::prefaultNewMemory(pBuffer, sizeof(CSAMPLE) * size);
+    return pBuffer;
 }
 
 void SampleUtil::free(CSAMPLE* pBuffer) {

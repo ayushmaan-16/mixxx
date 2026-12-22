@@ -8,8 +8,8 @@
 
 EngineEffectsManager::EngineEffectsManager(EffectsResponsePipe&& responsePipe)
         : m_responsePipe(std::move(responsePipe)),
-          m_buffer1(kMaxEngineSamples),
-          m_buffer2(kMaxEngineSamples) {
+          m_buffer1(kMaxEngineSamples, mixxx::SampleBuffer::AllocationMode::Prefaulted),
+          m_buffer2(kMaxEngineSamples, mixxx::SampleBuffer::AllocationMode::Prefaulted) {
     // Try to prevent memory allocation.
     m_effects.reserve(256);
 }

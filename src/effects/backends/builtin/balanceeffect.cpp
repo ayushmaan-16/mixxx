@@ -68,7 +68,8 @@ EffectManifestPointer BalanceEffect::getManifest() {
 }
 
 BalanceGroupState::BalanceGroupState(const mixxx::EngineParameters& engineParameters)
-        : m_pHighBuf(engineParameters.samplesPerBuffer()),
+        : m_pHighBuf(engineParameters.samplesPerBuffer(),
+                  mixxx::SampleBuffer::AllocationMode::Prefaulted),
           m_oldSampleRate(engineParameters.sampleRate()),
           m_freq(kMinCornerHz),
           m_oldBalance(0),

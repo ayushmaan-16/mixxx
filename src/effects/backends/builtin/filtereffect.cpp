@@ -70,7 +70,8 @@ FilterGroupState::FilterGroupState(const mixxx::EngineParameters& engineParamete
         : m_loFreq(kMaxCorner),
           m_q(0.707106781),
           m_hiFreq(kMinCorner) {
-    m_buffer = mixxx::SampleBuffer(engineParameters.samplesPerBuffer());
+    m_buffer = mixxx::SampleBuffer(engineParameters.samplesPerBuffer(),
+            mixxx::SampleBuffer::AllocationMode::Prefaulted);
     m_pLowFilter = new EngineFilterBiquad1Low(engineParameters.sampleRate(), m_loFreq, m_q, true);
     m_pHighFilter = new EngineFilterBiquad1High(engineParameters.sampleRate(), m_hiFreq, m_q, true);
 }

@@ -74,10 +74,14 @@ EffectManifestPointer BiquadFullKillEQEffect::getManifest() {
 
 BiquadFullKillEQEffectGroupState::BiquadFullKillEQEffectGroupState(
         const mixxx::EngineParameters& engineParameters)
-        : m_pLowBuf(engineParameters.samplesPerBuffer()),
-          m_pBandBuf(engineParameters.samplesPerBuffer()),
-          m_pHighBuf(engineParameters.samplesPerBuffer()),
-          m_tempBuf(engineParameters.samplesPerBuffer()),
+        : m_pLowBuf(engineParameters.samplesPerBuffer(),
+                  mixxx::SampleBuffer::AllocationMode::Prefaulted),
+          m_pBandBuf(engineParameters.samplesPerBuffer(),
+                  mixxx::SampleBuffer::AllocationMode::Prefaulted),
+          m_pHighBuf(engineParameters.samplesPerBuffer(),
+                  mixxx::SampleBuffer::AllocationMode::Prefaulted),
+          m_tempBuf(engineParameters.samplesPerBuffer(),
+                  mixxx::SampleBuffer::AllocationMode::Prefaulted),
           m_oldLowBoost(0),
           m_oldMidBoost(0),
           m_oldHighBoost(0),

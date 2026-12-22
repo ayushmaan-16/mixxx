@@ -1770,6 +1770,7 @@ add_library(
   src/util/readaheadsamplebuffer.cpp
   src/util/ringdelaybuffer.cpp
   src/util/rotary.cpp
+  src/util/rtmemory.cpp
   src/util/runtimeloggingcategory.cpp
   src/util/safelywritablefile.cpp
   src/util/sample.cpp
@@ -2038,6 +2039,7 @@ set(
   src/util/rescaler.h
   src/util/ringdelaybuffer.h
   src/util/rotary.h
+  src/util/rtmemory.h
   src/util/runtimeloggingcategory.h
   src/util/safelywritablefile.h
   src/util/sample.h
@@ -3096,6 +3098,7 @@ if(BUILD_TESTING)
     src/test/rescalertest.cpp
     src/test/rgbcolor_test.cpp
     src/test/rotary_test.cpp
+    src/test/rtmemory_test.cpp
     src/test/samplebuffertest.cpp
     src/test/schemamanager_test.cpp
     src/test/searchqueryparsertest.cpp
