@@ -1231,6 +1231,9 @@ void PlaylistDAO::orderTracksByCurrPos(const int playlistId,
     }
 
     ScopedTransaction transaction(m_database);
+    if (!transaction.active()) {
+        return;
+    }
     QSqlQuery query(m_database);
     query.prepare(QStringLiteral(
             "UPDATE PlaylistTracks "
@@ -1243,19 +1246,27 @@ void PlaylistDAO::orderTracksByCurrPos(const int playlistId,
         VERIFY_OR_DEBUG_ASSERT(trackId.isValid()) {
             return;
         }
-        query.bindValue(":new_pos", newPos++);
+        query.bindValue(":new_pos", -newPos++);
         query.bindValue(":old_pos", oldPos);
         query.bindValue(":track_id", trackId.toVariant());
         query.bindValue(":pl_id", playlistId);
-        if (!query.exec()) {
-            // We temporarily have duplicate positions, so abort the entire operation
-            // to not leave the playlist with an invalid state.
+        if (!query.exec() || query.numRowsAffected() != 1) {
             LOG_FAILED_QUERY(query);
             return;
         }
     }
 
-    transaction.commit();
+    query.prepare(QStringLiteral(
+            "UPDATE PlaylistTracks SET position=-position "
+            "WHERE playlist_id=:pl_id AND position<0"));
+    query.bindValue(":pl_id", playlistId);
+    if (!query.exec()) {
+        LOG_FAILED_QUERY(query);
+        return;
+    }
+    if (!transaction.commit()) {
+        return;
+    }
 
     emit tracksMoved(QSet<int>{playlistId});
 }
