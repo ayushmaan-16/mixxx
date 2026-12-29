@@ -958,8 +958,8 @@ int PlaylistDAO::insertTracksIntoPlaylist(const QList<TrackId>& trackIds,
 
     QSqlQuery insertQuery(m_database);
     insertQuery.prepare(QStringLiteral(
-            "INSERT INTO PlaylistTracks (playlist_id, track_id, position)"
-            "VALUES (:playlist_id, :track_id, :position)"));
+            "INSERT INTO PlaylistTracks (playlist_id, track_id, position, pl_datetime_added)"
+            "VALUES (:playlist_id, :track_id, :position, CURRENT_TIMESTAMP)"));
     QSqlQuery query(m_database);
     int insertPositon = position;
     for (const auto& trackId : trackIds) {
